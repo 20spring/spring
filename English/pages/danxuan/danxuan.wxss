@@ -1,0 +1,1057 @@
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.beijing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E8D5C4 0%, #DCC4B0 50%, #D4B89F 100%);
+}
+
+.niotu-yuansu {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(212, 184, 159, 0.2));
+  box-shadow: 
+    inset -8rpx -8rpx 24rpx rgba(139, 115, 85, 0.1),
+    inset 8rpx 8rpx 24rpx rgba(255, 255, 255, 0.4);
+}
+
+.yuansu-1 {
+  width: 400rpx;
+  height: 400rpx;
+  top: -100rpx;
+  right: -100rpx;
+  animation: yuansu-fudong 8s ease-in-out infinite;
+}
+
+.yuansu-2 {
+  width: 300rpx;
+  height: 300rpx;
+  bottom: 100rpx;
+  left: -80rpx;
+  animation: yuansu-fudong 10s ease-in-out infinite 2s;
+}
+
+.yuansu-3 {
+  width: 250rpx;
+  height: 250rpx;
+  top: 50%;
+  right: -60rpx;
+  animation: yuansu-fudong 9s ease-in-out infinite 4s;
+}
+
+@keyframes yuansu-fudong {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-40rpx) scale(1.05); }
+}
+
+.yemian-rongqi {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 32rpx;
+  padding-top: calc(120rpx + env(safe-area-inset-top));
+}
+
+.toubu-lan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 24rpx 30rpx;
+  padding-top: calc(24rpx + env(safe-area-inset-top));
+  margin-bottom: 30rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(165deg, rgba(245, 230, 211, 0.92) 0%, rgba(232, 213, 196, 0.92) 100%);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  box-shadow: 0 4rpx 20rpx rgba(101, 82, 61, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  animation: toubu-jinru 0.6s ease-out;
+}
+
+@keyframes toubu-jinru {
+  from {
+    opacity: 0;
+    transform: translateY(-20rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fanhui-anniu {
+  position: absolute;
+  left: 40rpx;
+  padding: 16rpx 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 0 2rpx 8rpx rgba(101, 82, 61, 0.1);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fanhui-anniu:active {
+  transform: scale(0.95);
+  box-shadow: 0 1rpx 4rpx rgba(101, 82, 61, 0.15);
+}
+
+.fanhui-wenzi {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.biaoti-qiu {
+  padding: 12rpx 40rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 0 2rpx 8rpx rgba(101, 82, 61, 0.1);
+}
+
+.biaoti-wenzi {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.neirong-quyu {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 10rpx 120rpx;
+}
+
+.wenti-xinxi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 100%);
+  box-shadow: 0 4rpx 16rpx rgba(101, 82, 61, 0.06);
+  border: 2rpx solid rgba(255, 255, 255, 0.45);
+  animation: xinxi-jinru 0.7s ease-out 0.2s both;
+}
+
+@keyframes xinxi-jinru {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.xinxi-biaoqian {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.biaoqian-yuan {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(139, 115, 85, 0.2),
+    inset 4rpx 4rpx 12rpx rgba(255, 255, 255, 0.3),
+    6rpx 6rpx 14rpx rgba(101, 82, 61, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yuan-wenzi {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.xinxi-wenzi {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.xinxi-caozuo {
+  display: flex;
+  gap: 16rpx;
+}
+
+.caozuo-anniu {
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(139, 115, 85, 0.2),
+    inset 4rpx 4rpx 12rpx rgba(255, 255, 255, 0.3),
+    6rpx 6rpx 14rpx rgba(101, 82, 61, 0.15);
+  transition: all 0.25s ease;
+}
+
+.caozuo-anniu:active {
+  transform: scale(0.95);
+  box-shadow: 
+    inset 4rpx 4rpx 12rpx rgba(139, 115, 85, 0.3),
+    inset -4rpx -4rpx 12rpx rgba(255, 255, 255, 0.2);
+}
+
+.caozuo-wenzi {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.wenti-kapian {
+  padding: 36rpx 32rpx;
+  margin-bottom: 24rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 100%);
+  box-shadow: 0 8rpx 32rpx rgba(101, 82, 61, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.45);
+  position: relative;
+  overflow: hidden;
+  animation: wenti-jinru 0.8s ease-out 0.3s both;
+}
+
+@keyframes wenti-jinru {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kapian-zhuangshi {
+  position: absolute;
+  top: -40rpx;
+  right: -40rpx;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(212, 184, 159, 0.1));
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(139, 115, 85, 0.1),
+    inset 6rpx 6rpx 16rpx rgba(255, 255, 255, 0.3);
+}
+
+.wenti-biaoti {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #65523D;
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.xuanxiang-liebiao {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.xuanxiang {
+  animation: xuanxiang-jinru 0.6s ease-out both;
+}
+
+.xuanxiang:nth-child(1) { animation-delay: 0.4s; }
+.xuanxiang:nth-child(2) { animation-delay: 0.5s; }
+.xuanxiang:nth-child(3) { animation-delay: 0.6s; }
+.xuanxiang:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes xuanxiang-jinru {
+  from {
+    opacity: 0;
+    transform: translateX(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.xuanxiang-neirong-quan {
+  display: flex;
+  align-items: flex-start;
+  padding: 28rpx 24rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(145deg, #F0DCC8 0%, #E5D0B8 100%);
+  box-shadow: 0 4rpx 12rpx rgba(101, 82, 61, 0.06);
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.xuanxiang-neirong-quan:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 6rpx rgba(101, 82, 61, 0.08);
+}
+
+.xuanxiang-neirong-quan.xuanzhong {
+  background: linear-gradient(145deg, #C4A88C 0%, #B89B7D 100%);
+  box-shadow: 0 4rpx 12rpx rgba(101, 82, 61, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.xuanxiang-neirong-quan.zhengque {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 0 4rpx 12rpx rgba(90, 123, 58, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.xuanxiang-neirong-quan.cuowu {
+  background: linear-gradient(145deg, #B85A5A 0%, #8B3A3A 100%);
+  box-shadow: 0 4rpx 12rpx rgba(100, 50, 50, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.xuanxiang-neirong-quan.jinzhi {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.xuanxiang-biaozhi {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(139, 115, 85, 0.2),
+    inset 4rpx 4rpx 12rpx rgba(255, 255, 255, 0.3),
+    6rpx 6rpx 14rpx rgba(101, 82, 61, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.xuanxiang-biaozhi.xuanzhong {
+  background: linear-gradient(145deg, #C4A88C 0%, #B89B7D 100%);
+}
+
+.xuanxiang-biaozhi.zhengque {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+}
+
+.xuanxiang-biaozhi.cuowu {
+  background: linear-gradient(145deg, #B85A5A 0%, #8B3A3A 100%);
+}
+
+.biaozhi-wenzi {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.xuanxiang-biaozhi.zhengque .biaozhi-wenzi,
+.xuanxiang-biaozhi.cuowu .biaozhi-wenzi {
+  color: #FFFFFF;
+}
+
+.xuanxiang-neirong-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #65523D;
+  line-height: 1.6;
+}
+
+.xuanxiang-neirong-quan.zhengque .xuanxiang-neirong-text,
+.xuanxiang-neirong-quan.cuowu .xuanxiang-neirong-text {
+  color: #FFFFFF;
+}
+
+.jiexi-kapian {
+  margin-bottom: 24rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 100%);
+  box-shadow: 0 4rpx 16rpx rgba(101, 82, 61, 0.06);
+  border: 2rpx solid rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  animation: jiexi-jinru 0.6s ease-out;
+}
+
+@keyframes jiexi-jinru {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jiexi-toubu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  transition: all 0.25s ease;
+}
+
+.jiexi-toubu:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jiexi-biaoqian {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.jiexi-yuan {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(60, 80, 30, 0.3),
+    inset 4rpx 4rpx 12rpx rgba(160, 200, 120, 0.2),
+    6rpx 6rpx 14rpx rgba(90, 123, 58, 0.2);
+}
+
+.jiexi-yuan .yuan-wenzi {
+  color: #FFFFFF;
+}
+
+.jiexi-biaoti {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.jiexi-zhedie {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -3rpx -3rpx 8rpx rgba(139, 115, 85, 0.2),
+    inset 3rpx 3rpx 8rpx rgba(255, 255, 255, 0.3);
+}
+
+.zhedie-wenzi {
+  font-size: 24rpx;
+  color: #65523D;
+}
+
+.jiexi-neirong {
+  padding: 0 32rpx 32rpx;
+  animation: neirong-zhankai 0.4s ease-out;
+}
+
+@keyframes neirong-zhankai {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500rpx;
+  }
+}
+
+.jiexi-neirong text {
+  font-size: 28rpx;
+  color: #65523D;
+  line-height: 1.6;
+}
+
+.caozuo-anniu-qu {
+  display: flex;
+  gap: 20rpx;
+  flex-wrap: wrap;
+  margin-bottom: 40rpx;
+  animation: anniu-qu-jinru 0.8s ease-out 0.5s both;
+}
+
+@keyframes anniu-qu-jinru {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tijiao-anniu,
+.xiayiti-anniu,
+.chongzhi-anniu {
+  flex: 1;
+  min-width: 200rpx;
+  padding: 28rpx 0;
+  border-radius: 40rpx;
+  border: none;
+  font-size: 32rpx;
+  font-weight: bold;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tijiao-anniu {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 
+    inset -8rpx -8rpx 20rpx rgba(60, 80, 30, 0.3),
+    inset 8rpx 8rpx 20rpx rgba(160, 200, 120, 0.2),
+    12rpx 12rpx 30rpx rgba(90, 123, 58, 0.3),
+    -8rpx -8rpx 24rpx rgba(255, 255, 255, 0.2);
+  border: 4rpx solid rgba(255, 255, 255, 0.25);
+}
+
+.tijiao-anniu:active {
+  transform: scale(0.96);
+  box-shadow: 
+    inset 6rpx 6rpx 16rpx rgba(60, 80, 30, 0.4),
+    inset -6rpx -6rpx 16rpx rgba(160, 200, 120, 0.15);
+}
+
+.xiayiti-anniu {
+  background: linear-gradient(145deg, #C4A88C 0%, #B89B7D 100%);
+  box-shadow: 
+    inset -8rpx -8rpx 20rpx rgba(139, 115, 85, 0.2),
+    inset 8rpx 8rpx 20rpx rgba(255, 255, 255, 0.3),
+    12rpx 12rpx 30rpx rgba(101, 82, 61, 0.25),
+    -8rpx -8rpx 24rpx rgba(255, 255, 255, 0.25);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.xiayiti-anniu:active {
+  transform: scale(0.96);
+  box-shadow: 
+    inset 6rpx 6rpx 16rpx rgba(139, 115, 85, 0.3),
+    inset -6rpx -6rpx 16rpx rgba(255, 255, 255, 0.2);
+}
+
+.chongzhi-anniu {
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -8rpx -8rpx 20rpx rgba(139, 115, 85, 0.2),
+    inset 8rpx 8rpx 20rpx rgba(255, 255, 255, 0.3),
+    12rpx 12rpx 30rpx rgba(101, 82, 61, 0.25),
+    -8rpx -8rpx 24rpx rgba(255, 255, 255, 0.25);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.chongzhi-anniu:active {
+  transform: scale(0.96);
+  box-shadow: 
+    inset 6rpx 6rpx 16rpx rgba(139, 115, 85, 0.3),
+    inset -6rpx -6rpx 16rpx rgba(255, 255, 255, 0.2);
+}
+
+.anniu-wenzi {
+  color: #FFFFFF;
+  text-shadow: 2rpx 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.xiayiti-anniu .anniu-wenzi,
+.chongzhi-anniu .anniu-wenzi {
+  color: #65523D;
+  text-shadow: none;
+}
+
+.shuju-mianban {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  animation: mianban-huachu 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes mianban-huachu {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.mianban-zhaozhe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(101, 82, 61, 0.3);
+}
+
+.mianban-neirong {
+  position: relative;
+  padding: 36rpx 32rpx;
+  border-radius: 48rpx 48rpx 0 0;
+  background: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 100%);
+  box-shadow: 
+    inset -8rpx -8rpx 24rpx rgba(139, 115, 85, 0.15),
+    inset 8rpx 8rpx 24rpx rgba(255, 255, 255, 0.5),
+    0 -16rpx 40rpx rgba(101, 82, 61, 0.25);
+  border: 4rpx solid rgba(255, 255, 255, 0.35);
+  border-bottom: none;
+}
+
+.mianban-toubu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.toubu-biaoqian {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.shuju-yuan {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(60, 80, 30, 0.3),
+    inset 4rpx 4rpx 12rpx rgba(160, 200, 120, 0.2),
+    6rpx 6rpx 14rpx rgba(90, 123, 58, 0.2);
+}
+
+.shuju-yuan .yuan-wenzi {
+  color: #FFFFFF;
+}
+
+.mianban-biaoti {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.mianban-guanbi {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(139, 115, 85, 0.2),
+    inset 4rpx 4rpx 12rpx rgba(255, 255, 255, 0.3),
+    6rpx 6rpx 14rpx rgba(101, 82, 61, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.mianban-guanbi:active {
+  transform: scale(0.9);
+}
+
+.guanbi-wenzi {
+  font-size: 28rpx;
+  color: #65523D;
+}
+
+.shuju-liebiao {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.shuju-xiangmu {
+  padding: 24rpx 20rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(145deg, #F0DCC8 0%, #E5D0B8 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(139, 115, 85, 0.1),
+    inset 6rpx 6rpx 16rpx rgba(255, 255, 255, 0.4),
+    8rpx 8rpx 18rpx rgba(101, 82, 61, 0.15),
+    -6rpx -6rpx 14rpx rgba(255, 255, 255, 0.3);
+  border: 3rpx solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.shuju-biaoti {
+  font-size: 24rpx;
+  color: #8B7355;
+  font-weight: 500;
+}
+
+.shuju-zhishu {
+  padding: 12rpx 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 10rpx rgba(139, 115, 85, 0.2),
+    inset 4rpx 4rpx 10rpx rgba(255, 255, 255, 0.3);
+}
+
+.shuju-zhishu.zhengque {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 10rpx rgba(60, 80, 30, 0.3),
+    inset 4rpx 4rpx 10rpx rgba(160, 200, 120, 0.2);
+}
+
+.shuju-zhishu.cuowu {
+  background: linear-gradient(145deg, #B85A5A 0%, #8B3A3A 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 10rpx rgba(80, 30, 30, 0.3),
+    inset 4rpx 4rpx 10rpx rgba(200, 120, 120, 0.2);
+}
+
+.zhishu-wenzi {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.shuju-zhishu.zhengque .zhishu-wenzi,
+.shuju-zhishu.cuowu .zhishu-wenzi {
+  color: #FFFFFF;
+}
+
+.tanchuang {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.tanchuang-zhaozhe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(101, 82, 61, 0.4);
+}
+
+.tanchuang-neirong {
+  position: relative;
+  z-index: 1;
+  padding: 48rpx 40rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 100%);
+  box-shadow: 
+    inset -10rpx -10rpx 30rpx rgba(139, 115, 85, 0.15),
+    inset 10rpx 10rpx 30rpx rgba(255, 255, 255, 0.5),
+    20rpx 20rpx 50rpx rgba(101, 82, 61, 0.3),
+    -16rpx -16rpx 40rpx rgba(255, 255, 255, 0.3);
+  border: 4rpx solid rgba(255, 255, 255, 0.35);
+  max-width: 85%;
+  animation: tanchuang-jinru 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tanchuang-jinru {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tanchuang-toubu {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.toubu-yuan {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(139, 115, 85, 0.2),
+    inset 6rpx 6rpx 16rpx rgba(255, 255, 255, 0.3),
+    8rpx 8rpx 20rpx rgba(101, 82, 61, 0.2);
+}
+
+.tanchuang-biaoti {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #65523D;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.tanchuang-wenzi {
+  display: block;
+  font-size: 28rpx;
+  color: #8B7355;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 36rpx;
+}
+
+.tanchuang-anniu {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.tanchuang-anniu-item {
+  padding: 20rpx 32rpx;
+  border-radius: 32rpx;
+  border: none;
+  font-size: 26rpx;
+  font-weight: bold;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.tanchuang-anniu-item.zhuyao-anniu {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(60, 80, 30, 0.3),
+    inset 6rpx 6rpx 16rpx rgba(160, 200, 120, 0.2),
+    8rpx 8rpx 18rpx rgba(90, 123, 58, 0.25);
+  border: 3rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.tanchuang-anniu-item.zhuyao-anniu .anniu-wenzi {
+  color: #FFFFFF;
+}
+
+.tanchuang-anniu-item:not(.zhuyao-anniu) {
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(139, 115, 85, 0.2),
+    inset 6rpx 6rpx 16rpx rgba(255, 255, 255, 0.3),
+    8rpx 8rpx 18rpx rgba(101, 82, 61, 0.2);
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.tanchuang-anniu-item:not(.zhuyao-anniu) .anniu-wenzi {
+  color: #65523D;
+}
+
+.tanchuang-anniu-item:active {
+  transform: scale(0.95);
+}
+
+.zu-xuanzeqi {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.zu-zhaozhe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(101, 82, 61, 0.4);
+}
+
+.zu-neirong {
+  position: relative;
+  z-index: 1;
+  padding: 36rpx 32rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 100%);
+  box-shadow: 
+    inset -10rpx -10rpx 30rpx rgba(139, 115, 85, 0.15),
+    inset 10rpx 10rpx 30rpx rgba(255, 255, 255, 0.5),
+    20rpx 20rpx 50rpx rgba(101, 82, 61, 0.3),
+    -16rpx -16rpx 40rpx rgba(255, 255, 255, 0.3);
+  border: 4rpx solid rgba(255, 255, 255, 0.35);
+  width: 85%;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: zu-jinru 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes zu-jinru {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zu-toubu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 3rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.zu-biaoti {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.zu-guanbi {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -4rpx -4rpx 12rpx rgba(139, 115, 85, 0.2),
+    inset 4rpx 4rpx 12rpx rgba(255, 255, 255, 0.3),
+    6rpx 6rpx 14rpx rgba(101, 82, 61, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.zu-guanbi:active {
+  transform: scale(0.9);
+}
+
+.zu-liebiao {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.zu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(145deg, #F0DCC8 0%, #E5D0B8 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(139, 115, 85, 0.1),
+    inset 6rpx 6rpx 16rpx rgba(255, 255, 255, 0.4),
+    8rpx 8rpx 18rpx rgba(101, 82, 61, 0.15),
+    -6rpx -6rpx 14rpx rgba(255, 255, 255, 0.3);
+  border: 3rpx solid rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.zu-item:active {
+  transform: scale(0.98);
+}
+
+.zu-item.zu-xuanzhong {
+  background: linear-gradient(145deg, #7B9B5A 0%, #5A7B3A 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(60, 80, 30, 0.3),
+    inset 6rpx 6rpx 16rpx rgba(160, 200, 120, 0.2),
+    8rpx 8rpx 18rpx rgba(90, 123, 58, 0.25);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.zu-mingcheng {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.zu-item.zu-xuanzhong .zu-mingcheng {
+  color: #FFFFFF;
+}
+
+.zu-shuliang {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -3rpx -3rpx 8rpx rgba(139, 115, 85, 0.2),
+    inset 3rpx 3rpx 8rpx rgba(255, 255, 255, 0.3);
+}
+
+.zu-item.zu-xuanzhong .zu-shuliang {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+  box-shadow: 
+    inset -3rpx -3rpx 8rpx rgba(0, 0, 0, 0.1),
+    inset 3rpx 3rpx 8rpx rgba(255, 255, 255, 0.2);
+}
+
+.shuliang-wenzi {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #65523D;
+}
+
+.zu-item.zu-xuanzhong .shuliang-wenzi {
+  color: #FFFFFF;
+}
+
+.jiazai {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  z-index: 400;
+}
+
+.jiazai-qiu {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #D4B89F 0%, #C4A88C 100%);
+  box-shadow: 
+    inset -6rpx -6rpx 16rpx rgba(139, 115, 85, 0.2),
+    inset 6rpx 6rpx 16rpx rgba(255, 255, 255, 0.3),
+    8rpx 8rpx 20rpx rgba(101, 82, 61, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jiazai-xuanzhuan {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  border-top-color: #65523D;
+  border-radius: 50%;
+  animation: xuanzhuan 0.8s linear infinite;
+}
+
+@keyframes xuanzhuan {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.jiazai-wenzi {
+  font-size: 28rpx;
+  color: #65523D;
+  font-weight: bold;
+}

@@ -1,0 +1,127 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">spring职通车</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <view class="zhuti-kapian">
+      <view class="kapian-zhuangshi"></view>
+      
+      <view class="qiehuan-rongqi">
+        <view class="qiehuan-anniu {{!isRegister ? 'xuanzhong' : ''}}" bindtap="switchToLogin">
+          <text class="qiehuan-wenzi">登录</text>
+          <view class="xuanzhong-biaoshi" wx:if="{{!isRegister}}"></view>
+        </view>
+        <view class="qiehuan-anniu {{isRegister ? 'xuanzhong' : ''}}" bindtap="switchToRegister">
+          <text class="qiehuan-wenzi">注册</text>
+          <view class="xuanzhong-biaoshi" wx:if="{{isRegister}}"></view>
+        </view>
+      </view>
+
+      <view class="miaoshu-wenzi">
+        <text>{{isRegister ? '注册新账号' : '登录后开始你的刷题之旅'}}</text>
+      </view>
+
+      <view class="biaodan-quyu">
+        <form bindsubmit="{{isRegister ? 'zhuce' : 'denglu'}}">
+        <view class="zhuce-tishi" wx:if="{{isRegister}}">
+          <view class="tishi-tubiao">
+            <text class="tubiao-wenzi">i</text>
+          </view>
+          <view class="tishi-neirong">
+            <text class="tishi-biaoti">注册提示</text>
+            <text class="tishi-xiangqing">账号只能使用英文字母（最长20位），密码长度6-20位</text>
+          </view>
+        </view>
+
+        <view class="shuru-zu">
+          <view class="shuru-biaoqian">
+            <view class="biaoqian-tubiao">
+              <text class="tubiao-zhanghao">U</text>
+            </view>
+            <text class="biaoqian-wenzi">账号</text>
+            <text class="biaoqian-shuoming" wx:if="{{isRegister}}">仅英文字母，最长20位</text>
+          </view>
+          <view class="shuru-kuang">
+            <input
+              class="shuru-kong"
+              name="zhanghao"
+              placeholder="请输入你的账号"
+              placeholder-class="shuru-kong-placeholder"
+              type="text"
+              value="{{zhanghao}}"
+              bindinput="zhanghaoInput"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <view class="shuru-zu">
+          <view class="shuru-biaoqian">
+            <view class="biaoqian-tubiao">
+              <text class="tubiao-mima">K</text>
+            </view>
+            <text class="biaoqian-wenzi">密码</text>
+            <text class="biaoqian-shuoming" wx:if="{{isRegister}}">6-20位字符</text>
+          </view>
+          <view class="shuru-kuang">
+            <input
+              class="shuru-kong"
+              name="mima"
+              placeholder="请输入你的密码"
+              placeholder-class="shuru-kong-placeholder"
+              type="password"
+              value="{{mima}}"
+              bindinput="mimaInput"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <view class="shuru-zu" wx:if="{{isRegister}}">
+          <view class="shuru-biaoqian">
+            <view class="biaoqian-tubiao">
+              <text class="tubiao-queren">V</text>
+            </view>
+            <text class="biaoqian-wenzi">确认密码</text>
+          </view>
+          <view class="shuru-kuang">
+            <input
+              class="shuru-kong"
+              name="querenmima"
+              placeholder="请再次输入密码"
+              placeholder-class="shuru-kong-placeholder"
+              type="password"
+              value="{{querenmima}}"
+              bindinput="querenmimaInput"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <button
+          class="tijiao-anniu {{isRegister ? 'zhuce-anniu' : 'denglu-anniu'}}"
+          form-type="submit"
+          loading="{{isLoading}}"
+          disabled="{{isLoading}}"
+        >
+          <text class="anniu-wenzi">{{isLoading ? (isRegister ? '注册中...' : '登录中...') : (isRegister ? '立即注册' : '登 录')}}</text>
+        </button>
+        </form>
+      </view>
+    </view>
+  </view>
+</view>

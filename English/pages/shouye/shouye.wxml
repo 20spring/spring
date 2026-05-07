@@ -1,0 +1,84 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+  <view class="lizi lizi-1"></view>
+  <view class="lizi lizi-2"></view>
+  <view class="lizi lizi-3"></view>
+  <view class="lizi lizi-4"></view>
+  <view class="lizi lizi-5"></view>
+  <view class="lizi lizi-6"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">spring职通车</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <!-- 轮播图区域 -->
+    <view class="lunbo-quan">
+      <swiper class="lunbo" indicator-dots indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#8B6F55" autoplay circular interval="4000" duration="500">
+        <swiper-item>
+          <view class="lunbo-xiang">
+            <view class="lunbo-biaoti">每日一句</view>
+            <view class="lunbo-neirong">Practice makes perfect</view>
+            <view class="lunbo-fanyi">熟能生巧</view>
+          </view>
+        </swiper-item>
+        <swiper-item>
+          <view class="lunbo-xiang xiang-2">
+            <view class="lunbo-biaoti">学习技巧</view>
+            <view class="lunbo-neirong">Read more, speak more</view>
+            <view class="lunbo-fanyi">多读多说，勤能补拙</view>
+          </view>
+        </swiper-item>
+        <swiper-item>
+          <view class="lunbo-xiang xiang-3">
+            <view class="lunbo-biaoti">考试加油</view>
+            <view class="lunbo-neirong">Believe in yourself</view>
+            <view class="lunbo-fanyi">相信自己，你能行</view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 今日推荐单词 -->
+    <view class="tuijian-quan">
+      <view class="tuijian-toubu">
+        <view class="tuijian-biaoti-qu">
+          <text class="tuijian-biaoti">今日推荐</text>
+          <text class="tuijian-fubiaoti">Daily Words</text>
+        </view>
+        <view class="tuijian-gengxin">
+          <text class="gengxin-wenzi">智能推荐</text>
+        </view>
+      </view>
+
+      <view class="danci-liebiao">
+        <view class="danci-ka" wx:for="{{tuijianDanci}}" wx:key="index">
+          <view class="danci-zhuangshi"></view>
+          <view class="danci-zuo">
+            <view class="danci-wenben">
+              <text class="danci-yingwen">{{item.word}}</text>
+              <text class="danci-yinbiao">{{item.phonetic}}</text>
+            </view>
+            <text class="danci-zhongwen">{{item.meaning}}</text>
+          </view>
+          <view class="danci-you">
+            <view class="shoucan-anniu">
+              <text class="shoucan-wenzi">☆</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,204 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+</view>
+
+<view class="yemian-rongqi">
+  <view class="toubu-lan">
+    <view class="fanhui-anniu" bindtap="goBack">
+      <text class="fanhui-wenzi">返回</text>
+    </view>
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">单选题</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <view class="wenti-xinxi">
+      <view class="xinxi-biaoqian">
+        <view class="biaoqian-yuan">
+          <text class="yuan-wenzi">{{currentIndex + 1}}</text>
+        </view>
+        <text class="xinxi-wenzi">第{{selectedGroup + 1}}组</text>
+      </view>
+      <view class="xinxi-caozuo">
+        <view class="caozuo-anniu" bindtap="toggleDataPanel" style="{{isLoading ? 'opacity: 0.5; pointer-events: none;' : ''}}">
+          <text class="caozuo-wenzi">{{currentCorrectRate}}%</text>
+        </view>
+        <view class="caozuo-anniu" bindtap="showGroupSelector" style="{{isLoading ? 'opacity: 0.5; pointer-events: none;' : ''}}">
+          <text class="caozuo-wenzi">切换组</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="wenti-kapian">
+      <view class="kapian-zhuangshi"></view>
+      <text class="wenti-biaoti">{{currentQuestion.title || '加载中...'}}</text>
+
+      <view class="xuanxiang-liebiao">
+        <view
+          wx:for="{{currentQuestion.options}}"
+          wx:key="index"
+          class="xuanxiang"
+        >
+          <view
+            class="xuanxiang-neirong-quan {{selectedOption === index ? 'xuanzhong' : ''}} {{isAnswered ? (index == correctOptionIndex ? 'zhengque' : (selectedOption === index ? 'cuowu' : '')) : ''}} {{isLoading ? 'jinzhi' : ''}}"
+            bindtap="selectOption"
+            data-index="{{index}}"
+          >
+            <view class="xuanxiang-biaozhi {{selectedOption === index ? 'xuanzhong' : ''}} {{isAnswered ? (index == correctOptionIndex ? 'zhengque' : (selectedOption === index ? 'cuowu' : '')) : ''}}">
+              <text class="biaozhi-wenzi">{{['A', 'B', 'C', 'D'][index]}}</text>
+            </view>
+            <text class="xuanxiang-neirong-text">{{item || '加载中...'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="jiexi-kapian" wx:if="{{isAnswered}}">
+      <view class="jiexi-toubu" bindtap="toggleAnalysis">
+        <view class="jiexi-biaoqian">
+          <view class="biaoqian-yuan jiexi-yuan">
+            <text class="yuan-wenzi">!</text>
+          </view>
+          <text class="jiexi-biaoti">答案解析</text>
+        </view>
+        <view class="jiexi-zhedie">
+          <text class="zhedie-wenzi">{{isAnalysisExpanded ? '▼' : '▶'}}</text>
+        </view>
+      </view>
+      <view class="jiexi-neirong" wx:if="{{isAnalysisExpanded}}">
+        <text>{{currentQuestion.analysis}}</text>
+      </view>
+    </view>
+
+    <view class="caozuo-anniu-qu">
+      <button
+        class="tijiao-anniu"
+        bindtap="submitAnswer"
+        disabled="{{isAnswered || !selectedOption && hasSubmitted || isLoading}}"
+        wx:if="{{!isAnswered}}"
+      >
+        <text class="anniu-wenzi">提交答案</text>
+      </button>
+      <button
+        class="xiayiti-anniu"
+        bindtap="nextQuestion"
+        disabled="{{isLoading}}"
+        wx:else
+      >
+        <text class="anniu-wenzi">下一题</text>
+      </button>
+      <button
+        class="chongzhi-anniu"
+        bindtap="restartQuiz"
+        disabled="{{isLoading}}">
+        <text class="anniu-wenzi">重新刷题</text>
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="shuju-mianban" wx:if="{{showDataPanel}}">
+  <view class="mianban-zhaozhe" bindtap="toggleDataPanel"></view>
+  <view class="mianban-neirong">
+    <view class="mianban-toubu">
+      <view class="toubu-biaoqian">
+        <view class="biaoqian-yuan shuju-yuan">
+          <text class="yuan-wenzi">#</text>
+        </view>
+        <text class="mianban-biaoti">刷题数据</text>
+      </view>
+      <view class="mianban-guanbi" bindtap="toggleDataPanel">
+        <text class="guanbi-wenzi">✕</text>
+      </view>
+    </view>
+    <view class="shuju-liebiao">
+      <view class="shuju-xiangmu">
+        <text class="shuju-biaoti">本次答题数</text>
+        <view class="shuju-zhishu">
+          <text class="zhishu-wenzi">{{totalAnswered}}</text>
+        </view>
+      </view>
+      <view class="shuju-xiangmu">
+        <text class="shuju-biaoti">答对题数</text>
+        <view class="shuju-zhishu zhengque">
+          <text class="zhishu-wenzi">{{correctCount}}</text>
+        </view>
+      </view>
+      <view class="shuju-xiangmu">
+        <text class="shuju-biaoti">答错题数</text>
+        <view class="shuju-zhishu cuowu">
+          <text class="zhishu-wenzi">{{wrongCount}}</text>
+        </view>
+      </view>
+      <view class="shuju-xiangmu">
+        <text class="shuju-biaoti">正确率</text>
+        <view class="shuju-zhishu">
+          <text class="zhishu-wenzi">{{currentCorrectRate}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="tanchuang" wx:if="{{showModal}}">
+  <view class="tanchuang-zhaozhe" bindtap="hideModal"></view>
+  <view class="tanchuang-neirong">
+    <view class="tanchuang-toubu">
+      <view class="toubu-yuan"></view>
+    </view>
+    <text class="tanchuang-biaoti">{{modalTitle}}</text>
+    <text class="tanchuang-wenzi">{{modalMessage}}</text>
+    <view class="tanchuang-anniu">
+      <button
+        wx:for="{{modalButtons}}"
+        wx:key="index"
+        class="tanchuang-anniu-item {{item.primary ? 'zhuyao-anniu' : ''}}"
+        bindtap="modalAction"
+        data-index="{{index}}"
+      >
+        <text class="anniu-wenzi">{{item.text}}</text>
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="zu-xuanzeqi" wx:if="{{showGroupSelector}}">
+  <view class="zu-zhaozhe" bindtap="hideGroupSelector"></view>
+  <view class="zu-neirong">
+    <view class="zu-toubu">
+      <view class="toubu-biaoqian">
+        <view class="biaoqian-yuan zu-yuan">
+          <text class="yuan-wenzi">G</text>
+        </view>
+        <text class="zu-biaoti">选择刷题组</text>
+      </view>
+      <view class="zu-guanbi" bindtap="hideGroupSelector">
+        <text class="guanbi-wenzi">✕</text>
+      </view>
+    </view>
+    <view class="zu-liebiao">
+      <view
+        wx:for="{{practiceGroups}}"
+        wx:key="id"
+        class="zu-item {{selectedGroup === item.id ? 'zu-xuanzhong' : ''}}"
+        bindtap="switchGroup"
+        data-group-id="{{item.id}}"
+      >
+        <text class="zu-mingcheng">{{item.name}}</text>
+        <view class="zu-shuliang">
+          <text class="shuliang-wenzi">{{item.questionCount}}题</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="jiazai" wx:if="{{isLoading}}">
+  <view class="jiazai-qiu">
+    <view class="jiazai-xuanzhuan"></view>
+  </view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>

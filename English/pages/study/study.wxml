@@ -1,0 +1,94 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+  <view class="lizi lizi-1"></view>
+  <view class="lizi lizi-2"></view>
+  <view class="lizi lizi-3"></view>
+  <view class="lizi lizi-4"></view>
+  <view class="lizi lizi-5"></view>
+  <view class="lizi lizi-6"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">学习中心</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <view class="gongneng-kaquan">
+      <view class="gongneng-ka danxuan-ka" bindtap="toDanxuan">
+        <view class="ka-zhuangshi"></view>
+        <view class="ka-toubu">
+          <view class="ka-icon">
+            <text class="icon-wenzi">A</text>
+          </view>
+          <view class="ka-biaoti-qu">
+            <text class="ka-biaoti">单选题</text>
+            <text class="ka-xiaoxie">Multiple Choice</text>
+          </view>
+        </view>
+        <view class="ka-neirong">
+          <text class="ka-miaoshu">练习英语单选题，提高解题能力</text>
+        </view>
+        <view class="ka-weibu">
+          <view class="ka-jinru">
+            <text class="jinru-wenzi">进入练习</text>
+            <text class="ka-youjiantou">›</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="gongneng-ka danci-ka" bindtap="toDanci">
+        <view class="ka-zhuangshi"></view>
+        <view class="ka-toubu">
+          <view class="ka-icon">
+            <text class="icon-wenzi">B</text>
+          </view>
+          <view class="ka-biaoti-qu">
+            <text class="ka-biaoti">单词学习</text>
+            <text class="ka-xiaoxie">Vocabulary</text>
+          </view>
+        </view>
+        <view class="ka-neirong">
+          <text class="ka-miaoshu">系统学习英语单词，打好基础</text>
+        </view>
+        <view class="ka-weibu">
+          <view class="ka-jinru jishangxian">
+            <text class="jinru-wenzi">即将上线</text>
+            <text class="ka-youjiantou">›</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="gongneng-ka yuedu-ka" bindtap="toYuedu">
+        <view class="ka-zhuangshi"></view>
+        <view class="ka-toubu">
+          <view class="ka-icon">
+            <text class="icon-wenzi">C</text>
+          </view>
+          <view class="ka-biaoti-qu">
+            <text class="ka-biaoti">阅读理解</text>
+            <text class="ka-xiaoxie">Reading Comprehension</text>
+          </view>
+        </view>
+        <view class="ka-neirong">
+          <text class="ka-miaoshu">提升英语阅读理解能力</text>
+        </view>
+        <view class="ka-weibu">
+          <view class="ka-jinru jishangxian">
+            <text class="jinru-wenzi">即将上线</text>
+            <text class="ka-youjiantou">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/denglu/denglu",
+    "pages/shouye/shouye",
+    "pages/study/study",
+    "pages/ai/ai",
+    "pages/danxuan/danxuan",
+    "pages/usercenter/usercenter",
+    "pages/changepassword/changepassword",
+    "pages/errorbook/errorbook",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTitleText": "英考职通车",
+    "navigationBarTextStyle": "white",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#A0845C",
+    "selectedColor": "#6B5340",
+    "backgroundColor": "#F5E6D3",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/shouye/shouye",
+        "text": "主页",
+        "iconPath": "image/tab_home.png",
+        "selectedIconPath": "image/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/study/study",
+        "text": "学习",
+        "iconPath": "image/tab_study.png",
+        "selectedIconPath": "image/tab_study_active.png"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "智能问答",
+        "iconPath": "image/tab_ai.png",
+        "selectedIconPath": "image/tab_ai_active.png"
+      },
+      {
+        "pagePath": "pages/usercenter/usercenter",
+        "text": "我的",
+        "iconPath": "image/tab_user.png",
+        "selectedIconPath": "image/tab_user_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

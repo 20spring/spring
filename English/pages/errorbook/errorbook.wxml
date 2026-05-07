@@ -1,0 +1,112 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="fanhui-anniu" bindtap="goBack">
+      <text class="fanhui-wenzi">返回</text>
+    </view>
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">错题本</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <view class="qiehuan-rongqi">
+      <view class="qiehuan-anniu {{activeTab === 'danxuan' ? 'xuanzhong' : ''}}" bindtap="switchTab" data-tab="danxuan">
+        <text class="qiehuan-wenzi">单选题</text>
+        <view class="xuanzhong-biaoshi" wx:if="{{activeTab === 'danxuan'}}"></view>
+      </view>
+      <view class="qiehuan-anniu {{activeTab === 'yuedu' ? 'xuanzhong' : ''}}" bindtap="switchTab" data-tab="yuedu">
+        <text class="qiehuan-wenzi">阅读理解</text>
+        <view class="xuanzhong-biaoshi" wx:if="{{activeTab === 'yuedu'}}"></view>
+      </view>
+    </view>
+
+    <view class="error-list">
+      <view wx:for="{{danxuanErrors}}" wx:key="index" wx:if="{{activeTab === 'danxuan'}}" class="error-kapian">
+        <view class="kapian-zhuangshi"></view>
+        <view class="error-toubu">
+          <view class="error-biaoqian">
+            <view class="biaoqian-yuan">
+              <text class="yuan-wenzi">{{index + 1}}</text>
+            </view>
+            <text class="error-leixing">单选题</text>
+          </view>
+          <view class="shanchu-anniu" bindtap="deleteError" data-type="danxuan" data-index="{{index}}">
+            <text class="shanchu-wenzi">×</text>
+          </view>
+        </view>
+        <view class="error-neirong">
+          <text class="error-wenti">{{item.title}}</text>
+          <view class="xuanxiang-liebiao">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:for-index="optionIndex" wx:key="optionIndex" class="xuanxiang-xiang {{item.selectedOption === optionIndex ? (item.selectedOption === item.correctOption ? 'zhengque' : 'cuowu') : (item.correctOption === optionIndex ? 'zhengdaan' : '')}}">
+              <view class="xuanxiang-biaozhi {{item.selectedOption === optionIndex ? (item.selectedOption === item.correctOption ? 'zhengque' : 'cuowu') : (item.correctOption === optionIndex ? 'zhengdaan' : '')}}">
+                <text class="biaozhi-wenzi">{{['A', 'B', 'C', 'D'][optionIndex]}}</text>
+              </view>
+              <text class="xuanxiang-wenzi">{{option}}</text>
+            </view>
+          </view>
+          <view class="jiexi-kapian">
+            <view class="jiexi-biaoqian">
+              <view class="biaoqian-yuan jiexi-yuan">
+                <text class="yuan-wenzi">!</text>
+              </view>
+              <text class="jiexi-biaoti">答案解析</text>
+            </view>
+            <view class="jiexi-neirong">
+              <text class="zhengdaan-wenzi">正确答案：{{['A', 'B', 'C', 'D'][item.correctOption]}}</text>
+              <text class="jiexi-wenzi">{{item.analysis}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:for="{{yueduErrors}}" wx:key="index" wx:if="{{activeTab === 'yuedu'}}" class="error-kapian">
+        <view class="kapian-zhuangshi"></view>
+        <view class="error-toubu">
+          <view class="error-biaoqian">
+            <view class="biaoqian-yuan">
+              <text class="yuan-wenzi">{{index + 1}}</text>
+            </view>
+            <text class="error-leixing">阅读理解</text>
+          </view>
+          <view class="shanchu-anniu" bindtap="deleteError" data-type="yuedu" data-index="{{index}}">
+            <text class="shanchu-wenzi">×</text>
+          </view>
+        </view>
+        <view class="error-neirong">
+          <text class="error-wenti">{{item.title}}</text>
+          <view class="xuanxiang-liebiao">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:for-index="optionIndex" wx:key="optionIndex" class="xuanxiang-xiang {{item.selectedOption === optionIndex ? (item.selectedOption === item.correctOption ? 'zhengque' : 'cuowu') : (item.correctOption === optionIndex ? 'zhengdaan' : '')}}">
+              <view class="xuanxiang-biaozhi {{item.selectedOption === optionIndex ? (item.selectedOption === item.correctOption ? 'zhengque' : 'cuowu') : (item.correctOption === optionIndex ? 'zhengdaan' : '')}}">
+                <text class="biaozhi-wenzi">{{['A', 'B', 'C', 'D'][optionIndex]}}</text>
+              </view>
+              <text class="xuanxiang-wenzi">{{option}}</text>
+            </view>
+          </view>
+          <view class="jiexi-kapian">
+            <view class="jiexi-biaoqian">
+              <view class="biaoqian-yuan jiexi-yuan">
+                <text class="yuan-wenzi">!</text>
+              </view>
+              <text class="jiexi-biaoti">答案解析</text>
+            </view>
+            <view class="jiexi-neirong">
+              <text class="zhengdaan-wenzi">正确答案：{{['A', 'B', 'C', 'D'][item.correctOption]}}</text>
+              <text class="jiexi-wenzi">{{item.analysis}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

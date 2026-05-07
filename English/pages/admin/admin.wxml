@@ -1,0 +1,137 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="fanhui-anniu" bindtap="goBack">
+      <text class="fanhui-wenzi">退出</text>
+    </view>
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">后台管理</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <view class="shaixuan-rongqi">
+      <view class="shaixuan-kapian">
+        <view class="shaixuan-biaoqian">
+          <view class="biaoqian-yuan">
+            <text class="yuan-wenzi">📅</text>
+          </view>
+          <text class="shaixuan-wenzi">日期筛选</text>
+        </view>
+        <picker
+          mode="selector"
+          range="{{dateArray}}"
+          bindchange="bindDateChange"
+          class="shaixuan-xuanzeqi"
+        >
+          <view class="xuanzeqi-anniu">
+            <text class="xuanzeqi-wenzi">{{selectedDate || '选择日期'}}</text>
+            <text class="xuanzeqi-jiantou">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="shaixuan-kapian">
+        <view class="shaixuan-biaoqian">
+          <view class="biaoqian-yuan">
+            <text class="yuan-wenzi">👥</text>
+          </view>
+          <text class="shaixuan-wenzi">组号筛选</text>
+        </view>
+        <picker
+          mode="selector"
+          range="{{groupArray}}"
+          bindchange="bindGroupChange"
+          class="shaixuan-xuanzeqi"
+        >
+          <view class="xuanzeqi-anniu">
+            <text class="xuanzeqi-wenzi">{{selectedGroup || '选择组号'}}</text>
+            <text class="xuanzeqi-jiantou">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="yonghu-rongqi">
+      <view class="yonghu-biaoti">
+        <view class="biaoti-zhuangshi">
+          <view class="zhuangshi-dian"></view>
+          <view class="zhuangshi-dian"></view>
+          <view class="zhuangshi-dian"></view>
+        </view>
+        <text class="biaoti-wenzi">用户记录</text>
+      </view>
+
+      <view class="yonghu-biaoge">
+        <view class="biaoge-biaotou">
+          <text class="biaoge-xuhao">序号</text>
+          <text class="biaoge-zhanghao">账号</text>
+          <text class="biaoge-date">日期</text>
+          <text class="biaoge-group">组号</text>
+          <text class="biaoge-count">完成</text>
+          <text class="biaoge-rate">正确率</text>
+        </view>
+        
+        <view wx:for="{{userRecords}}" wx:key="index" class="biaoge-jilu">
+          <view class="jilu-xuhao">
+            <view class="xuhao-yuan">
+              <text class="xuhao-wenzi">{{index + 1}}</text>
+            </view>
+          </view>
+          <text class="jilu-zhanghao">{{item.username}}</text>
+          <text class="jilu-date">{{item.date}}</text>
+          <text class="jilu-group">{{item.groupId}}</text>
+          <view class="jilu-count">
+            <view class="count-jindu">
+              <view class="jindu-tiao" style="width: {{item.totalAnswered / 30 * 100}}%"></view>
+            </view>
+            <text class="count-wenzi">{{item.totalAnswered}}/30</text>
+          </view>
+          <view class="jilu-rate">
+            <view class="rate-biaoqian {{item.correctRate >= 80 ? 'rate-you' : item.correctRate >= 60 ? 'rate-zhong' : 'rate-di'}}">
+              <text class="rate-wenzi">{{item.correctRate}}%</text>
+            </view>
+          </view>
+        </view>
+        
+        <view wx:if="{{userRecords.length === 0}}" class="wu-shuju">
+          <view class="shuju-kapian">
+            <view class="shuju-tubiao">📊</view>
+            <text class="shuju-wenzi">暂无做题记录</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tongji-rongqi">
+      <view class="tongji-kapian">
+        <view class="kapian-tubiao">
+          <view class="tubiao-yuan">
+            <text class="tubiao-wenzi">✓</text>
+          </view>
+        </view>
+        <text class="tongji-shuzi">{{completedUsers.length}}</text>
+        <text class="tongji-mingcheng">已做题用户</text>
+      </view>
+      <view class="tongji-kapian">
+        <view class="kapian-tubiao">
+          <view class="tubiao-yuan tubiao-yuan-2">
+            <text class="tubiao-wenzi">%</text>
+          </view>
+        </view>
+        <text class="tongji-shuzi">{{averageRate}}%</text>
+        <text class="tongji-mingcheng">平均正确率</text>
+      </view>
+    </view>
+  </view>
+</view>

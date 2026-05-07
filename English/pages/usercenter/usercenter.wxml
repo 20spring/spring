@@ -1,0 +1,68 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">个人中心</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <view class="yonghu-xinxi">
+      <view class="touxiang-qiu">
+        <image src="/image/touxiang.png" mode="aspectFill" class="touxiang-tupian"/>
+      </view>
+      <view class="yonghu-ming">
+        <text class="ming-wenzi">{{userInfo ? userInfo.zhanghao : '未登录'}}</text>
+      </view>
+    </view>
+
+    <view class="gongneng-caidan">
+      <view class="caidan-xiangmu" bindtap="toChangePassword">
+        <view class="caidan-icon">
+          <view class="icon-suo">
+            <view class="suo-ti"></view>
+            <view class="suo-huan"></view>
+          </view>
+        </view>
+        <text class="caidan-wenzi">修改密码</text>
+        <text class="caidan-jiantou">›</text>
+      </view>
+
+      <view class="caidan-xiangmu" bindtap="toErrorBook">
+        <view class="caidan-icon">
+          <view class="icon-shu">
+            <view class="shu-ji"></view>
+            <view class="shu-ye"></view>
+          </view>
+        </view>
+        <text class="caidan-wenzi">错题本</text>
+        <text class="caidan-jiantou">›</text>
+      </view>
+
+      <view class="caidan-xiangmu tuichu-xiangmu" bindtap="logout">
+        <view class="caidan-icon">
+          <view class="icon-tuichu">
+            <view class="tuichu-jiantou"></view>
+            <view class="tuichu-xian"></view>
+          </view>
+        </view>
+        <text class="caidan-wenzi tuichu-wenzi">退出登录</text>
+        <text class="caidan-jiantou">›</text>
+      </view>
+    </view>
+
+    <view class="lianxi-xinxi">
+      <text class="lianxi-wenzi">如有问题或建议可联系作者QQ 928917707</text>
+    </view>
+  </view>
+</view>

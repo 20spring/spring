@@ -1,0 +1,74 @@
+<view class="beijing">
+  <view class="niotu-yuansu yuansu-1"></view>
+  <view class="niotu-yuansu yuansu-2"></view>
+  <view class="niotu-yuansu yuansu-3"></view>
+</view>
+
+<view class="quanju-jiazai {{pageLoaded ? 'yincang' : ''}}">
+  <view class="jiazai-zhuanquan"></view>
+  <text class="jiazai-wenzi">加载中...</text>
+</view>
+
+<view class="yemian-rongqi" style="{{pageLoaded ? '' : 'opacity: 0;'}}">
+  <view class="toubu-lan">
+    <view class="biaoti-qiu">
+      <text class="biaoti-wenzi">智能问答</text>
+    </view>
+  </view>
+
+  <view class="neirong-quyu">
+    <!-- 欢迎区域 -->
+    <view class="huanying-quan">
+      <view class="huanying-icon">
+        <text class="huanying-wenzi">AI</text>
+      </view>
+      <view class="huanying-biaoti">你好，我是你的AI英语助手</view>
+      <view class="huanying-miaoshu">随时为你解答英语学习问题</view>
+    </view>
+
+    <!-- 推荐问题 -->
+    <view class="tuijian-wenti">
+      <view class="wenti-biaoti">
+        <text class="wenti-biaoti-wenzi">试试问我</text>
+      </view>
+      <view class="wenti-liebiao">
+        <view class="wenti-xiang" bindtap="sendQuestion" data-question="如何快速记忆英语单词？">
+          <text class="wenti-neirong">如何快速记忆英语单词？</text>
+        </view>
+        <view class="wenti-xiang" bindtap="sendQuestion" data-question="英语语法中的时态怎么用？">
+          <text class="wenti-neirong">英语语法中的时态怎么用？</text>
+        </view>
+        <view class="wenti-xiang" bindtap="sendQuestion" data-question="如何提高英语口语水平？">
+          <text class="wenti-neirong">如何提高英语口语水平？</text>
+        </view>
+        <view class="wenti-xiang" bindtap="sendQuestion" data-question="英语阅读理解有什么技巧？">
+          <text class="wenti-neirong">英语阅读理解有什么技巧？</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 聊天消息区域 -->
+    <view class="liaotian-quan" wx:if="{{messages.length > 0}}">
+      <view class="liaotian-xiaoxi" wx:for="{{messages}}" wx:key="index">
+        <view class="xiaoxi-ren {{item.role === 'user' ? 'xiaoxi-you' : 'xiaoxi-zuo'}}">
+          <view class="xiaoxi-touxiang">
+            <text class="touxiang-wenzi">{{item.role === 'user' ? '我' : 'AI'}}</text>
+          </view>
+          <view class="xiaoxi-qipao {{item.role === 'user' ? 'qipao-you' : 'qipao-zuo'}}">
+            <text class="qipao-wenzi">{{item.content}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="shuru-quan">
+    <view class="shuru-neibu">
+      <input class="shuru-kuang" placeholder="输入你的问题..." value="{{inputValue}}" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" />
+      <view class="fasong-anniu" bindtap="sendMessage">
+        <text class="fasong-wenzi">发送</text>
+      </view>
+    </view>
+  </view>
+</view>
